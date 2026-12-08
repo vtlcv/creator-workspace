@@ -29,6 +29,23 @@ body:not(.authenticated) .shell{display:none}.auth-screen{min-height:100vh;displ
  .inv-foot{font-size:10px!important;margin-top:16px!important}
  .invoice-paper table,.invoice-paper tr,.inv-totalbar,.inv-notes,.inv-foot{break-inside:avoid!important;page-break-inside:avoid!important}
 }
+
+/* Collaboration modal: prevent native date controls from overflowing grid cells */
+.formgrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;min-width:0}
+.formgrid>.field{min-width:0;width:100%}
+.field input,.field select,.field textarea{display:block;min-width:0;max-width:100%;width:100%;font-size:16px}
+.field input[type="date"]{min-width:0;max-width:100%;width:100%;min-height:48px;padding:10px 8px;box-sizing:border-box}
+.modalback{align-items:center;overflow-y:auto}
+.modal{width:min(680px,calc(100vw - 28px));max-height:min(88dvh,820px);overflow-y:auto;overscroll-behavior:contain}
+.modal form{min-width:0}
+.formactions{position:sticky;bottom:-23px;background:var(--bg);padding:12px 0 2px;margin-top:14px}
+@media(max-width:700px){
+ .formgrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .field.full{grid-column:auto}
+ .modalback{align-items:flex-start;padding:12px}
+ .modal{width:100%;max-height:calc(100dvh - 24px);padding:18px;border-radius:16px}
+ .formactions{bottom:-18px}
+}
 </style></head><body><section class="auth-screen" id="authScreen"><div class="auth-card"><div class="brand" style="margin-bottom:24px"><div class="brandmark">✳</div><span>Creator Workspace</span></div><h1 id="authTitle">Welcome back</h1><p id="authDesc">Sign in to access your private workspace across devices.</p><form id="authForm"><div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></div><div class="auth-actions"><button class="btn primary" id="authSubmit" type="submit">Sign in</button><button class="btn" id="authToggle" type="button">Create account</button></div></form><div class="auth-error" id="authError" role="alert"></div><div class="auth-foot">Your workspace data is private to your account. Use the same login on iPhone and iPad.</div></div></section><div class="shell">
 <header class="topbar"><div class="brand"><div class="brandmark">✳</div><span>Creator Workspace</span></div><div class="top-actions"><span class="cloud-pill" id="cloudStatus">Cloud sync</span><button class="btn small" id="logoutBtn">Sign out</button><button class="btn small" id="installBtn">＋ Install</button></div></header>
 <div class="layout"><aside class="sidebar" id="sideNav"></aside><main class="main" id="main"></main></div><nav class="mobilebar" id="mobileNav"></nav></div>
