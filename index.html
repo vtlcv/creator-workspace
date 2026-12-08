@@ -70,6 +70,30 @@ body:not(.authenticated) .shell{display:none}.auth-screen{min-height:100vh;displ
  .inv-foot{font-size:9px!important;margin-top:10px!important}
  .invoice-paper table,.invoice-paper tr,.inv-totalbar,.inv-notes,.inv-foot{break-inside:avoid!important;page-break-inside:avoid!important}
 }
+
+/* FINAL PRINT OVERRIDE — render only the invoice on one A4 canvas */
+@media print{
+ @page{size:A4 portrait;margin:0!important}
+ html,body{width:210mm!important;height:297mm!important;min-height:297mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+ body>*{visibility:hidden!important}
+ #invoicePrint,#invoicePrint *{visibility:visible!important}
+ #invoicePrint{display:block!important;position:fixed!important;inset:0 auto auto 0!important;width:210mm!important;height:297mm!important;max-height:297mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+ .invoice-paper{display:block!important;position:absolute!important;top:8mm!important;left:5mm!important;width:200mm!important;max-width:none!important;height:auto!important;max-height:277mm!important;margin:0!important;padding:0!important;zoom:.95!important;transform:none!important;font-family:Arial,Helvetica,sans-serif!important;font-size:10px!important;line-height:1.2!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ .inv-top{min-height:80px!important;gap:12px!important}
+ .inv-title{font-size:38px!important}
+ .inv-parties{margin:5px 0 14px!important;gap:18px!important}
+ .inv-bill{font-size:10px!important;line-height:1.3!important}
+ .inv-meta{font-size:10px!important;grid-template-columns:120px 1fr!important}
+ .inv-meta-label,.inv-meta-value{padding:2px 6px!important;line-height:1.2!important}
+ .invoice-paper th{font-size:9px!important;padding:4px 5px!important}
+ .invoice-paper td{font-size:10px!important;padding:4px 5px!important;line-height:1.2!important}
+ .invoice-paper .inv-lines{height:auto!important;min-height:32px!important}
+ .inv-summary{font-size:10px!important;margin-top:1px!important}
+ .inv-summary td{padding:2px 6px!important}
+ .inv-totalbar{font-size:17px!important;padding:4px 9px!important;margin-top:3px!important}
+ .inv-notes{font-size:9.5px!important;line-height:1.25!important;margin:9px 3px 0!important}
+ .inv-foot{font-size:9px!important;margin-top:10px!important}
+}
 </style></head><body><section class="auth-screen" id="authScreen"><div class="auth-card"><div class="brand" style="margin-bottom:24px"><div class="brandmark">✳</div><span>Creator Workspace</span></div><h1 id="authTitle">Welcome back</h1><p id="authDesc">Sign in to access your private workspace across devices.</p><form id="authForm"><div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></div><div class="auth-actions"><button class="btn primary" id="authSubmit" type="submit">Sign in</button><button class="btn" id="authToggle" type="button">Create account</button></div></form><div class="auth-error" id="authError" role="alert"></div><div class="auth-foot">Your workspace data is private to your account. Use the same login on iPhone and iPad.</div></div></section><div class="shell">
 <header class="topbar"><div class="brand"><div class="brandmark">✳</div><span>Creator Workspace</span></div><div class="top-actions"><span class="cloud-pill" id="cloudStatus">Cloud sync</span><button class="btn small" id="manualSyncBtn" type="button">Sync now</button><button class="btn small" id="logoutBtn">Sign out</button><button class="btn small" id="installBtn">＋ Install</button></div></header>
 <div class="layout"><aside class="sidebar" id="sideNav"></aside><main class="main" id="main"></main></div><nav class="mobilebar" id="mobileNav"></nav></div>
